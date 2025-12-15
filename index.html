@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>牛马时钟 - 实时计算你的工资</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题区域 -->
+        <header class="header">
+            <h1 class="title">🐂 牛马时钟 🐴</h1>
+            <p class="subtitle">实时计算你的工资，让摸鱼更有底气</p>
+        </header>
+
+        <!-- 设置区域 -->
+        <aside class="settings-section">
+            <h2 class="section-title">⚙️ 基本设置</h2>
+
+            <!-- 设置表单 -->
+            <div class="settings-form">
+                <!-- 月薪输入 -->
+                <div class="input-group">
+                    <label for="salary" class="label">月薪（元）</label>
+                    <input
+                        type="number"
+                        id="salary"
+                        class="input"
+                        placeholder="月薪"
+                        min="0"
+                        step="100"
+                    >
+                </div>
+
+                <!-- 上班时间输入 -->
+                <div class="input-group">
+                    <label for="startTime" class="label">上班</label>
+                    <input
+                        type="time"
+                        id="startTime"
+                        class="input"
+                        value="09:00"
+                    >
+                </div>
+
+                <!-- 下班时间输入 -->
+                <div class="input-group">
+                    <label for="endTime" class="label">下班</label>
+                    <input
+                        type="time"
+                        id="endTime"
+                        class="input"
+                        value="18:00"
+                    >
+                </div>
+
+                <!-- 保存按钮 -->
+                <button id="saveBtn" class="save-btn">保存设置</button>
+            </div>
+        </aside>
+
+        <!-- 消息区域 -->
+        <div class="message-container">
+            <div class="message-icon">💬</div>
+            <div class="message-text" id="messageText">输入你的信息，开始计算吧！</div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 左侧：收入统计 -->
+            <section class="income-section">
+                <h2 class="section-title">💰 今日收入统计</h2>
+
+                <!-- 已挣金额显示 -->
+                <div class="earned-amount">
+                    <div class="amount-label">已挣金额</div>
+                    <div class="amount-value" id="earnedAmount">¥0.00</div>
+                </div>
+
+                <!-- 剩余金额显示 -->
+                <div class="remaining-amount">
+                    <div class="amount-label">今日剩余</div>
+                    <div class="amount-value" id="remainingAmount">¥0.00</div>
+                </div>
+            </section>
+
+            <!-- 右侧：工作信息 -->
+            <section class="work-section">
+                <h2 class="section-title">⏰ 工作状态</h2>
+
+                <!-- 工作进度条 -->
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>工作进度</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- 倒计时和工作时长网格 -->
+                <div class="work-info-grid">
+                    <!-- 倒计时显示 -->
+                    <div class="countdown">
+                        <div class="countdown-label">距离下班还有</div>
+                        <div class="countdown-value" id="countdown">--:--:--</div>
+                    </div>
+
+                    <!-- 已工作时长 -->
+                    <div class="work-time">
+                        <div class="time-label">已工作时长</div>
+                        <div class="time-value" id="workTime">0小时 0分钟</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部区域 -->
+        <footer class="footer">
+            <!-- 底部内容可以在这里添加 -->
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
